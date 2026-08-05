@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sana Bir Sürprizim Var!</title>
+  <style>
+    body, html {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      display: flex; justify-content: center; align-items: center;
+      background-color: #e0f7fa; color: #333; font-family: sans-serif;
+      overflow: hidden; text-align: center;
+    }
+    #btn {
+      padding: 18px 35px; font-size: 20px; border: none;
+      background-color: #ff4081; color: white; border-radius: 50px;
+      cursor: pointer; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    #tospik-container {
+      display: none; position: fixed; top: 0; left: 0;
+      width: 100vw; height: 100vh; background: #81c784;
+      justify-content: center; align-items: center;
+    }
+    #tospik-container img {
+      width: 100%; height: 100%; object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="btn" onclick="startPrank()">Sürprizi Açmak İçin Tıkla! 🎁</button>
+
+  <div id="tospik-container">
+    <img src="IMG-20260731-WA0001.jpg" alt="Tospik!">
+  </div>
+
+  <audio id="niloya-sound" src="videoplayback.m4a" loop></audio>
+
+  <script>
+    function startPrank() {
+      document.getElementById('btn').style.display = 'none';
+      document.getElementById('tospik-container').style.display = 'flex';
+      
+      var sound = document.getElementById('niloya-sound');
+      sound.play();
+
+      if (navigator.vibrate) {
+        navigator.vibrate([300, 100, 300, 100, 300]);
+      }
+    }
+  </script>
+</body>
+</html>
+
